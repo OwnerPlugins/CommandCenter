@@ -43,6 +43,7 @@ from enigma import eConsoleAppContainer, getDesktop
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
 from . import _, __version__
+from .updater import UpdateNotifier
 
 PLUGIN_ID = 'CommandCenter'
 PLUGIN_ROOT = resolveFilename(SCOPE_PLUGINS, "Extensions/{}".format(PLUGIN_ID))
@@ -234,6 +235,7 @@ class CategoryScreen(Screen):
                 "menu": self.open_debug_screen,
             }, -1)
         self.populate_categories()
+        self.onLayoutFinish.append(UpdateNotifier(self).start)
 
     def open_debug_screen(self):
         self.session.open(DebugScreen)

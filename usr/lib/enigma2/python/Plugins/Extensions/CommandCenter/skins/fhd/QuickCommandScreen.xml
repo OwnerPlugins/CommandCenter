@@ -1,0 +1,10 @@
+<screen name="QuickCommandScreen" position="center,center" size="1500,950" title="Command Center - Quick Command" backgroundColor="#10000000">
+    <widget name="command_display" position="10,40" size="1480,60" font="Regular;28" backgroundColor="#33000000" foregroundColor="#00ffffff" valign="center" halign="left" cornerRadius="10" />
+    <widget name="output_area" position="10,120" size="1480,720" font="Courier;22" />
+    <widget name="key_red"    position="10,860"  size="140,50" backgroundColor="#9f1313" font="Regular;22" valign="center" halign="center" cornerRadius="26" />
+    <widget name="key_green"  position="160,860" size="140,50" backgroundColor="#005500" font="Regular;22" valign="center" halign="center" cornerRadius="26" />
+    <widget name="key_yellow" position="310,860" size="140,50" backgroundColor="#a08000" font="Regular;22" valign="center" halign="center" cornerRadius="26" />
+    <widget name="key_blue"   position="460,860" size="140,50" backgroundColor="#18188b" font="Regular;22" valign="center" halign="center" cornerRadius="26" />
+    <eLabel position="6,850" size="1485,1" backgroundColor="#555555" zPosition="1" />
+    <widget name="statusbar" position="10,920" size="1480,30" font="Regular;22" backgroundColor="#33000000" />
+</screen>

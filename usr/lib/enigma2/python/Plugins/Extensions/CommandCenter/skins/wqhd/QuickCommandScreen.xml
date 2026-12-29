@@ -1,0 +1,10 @@
+<screen name="QuickCommandScreen" position="center,center" size="2048,1296" title="Command Center by Lululla - Quick Command" backgroundColor="#10000000">
+    <widget name="command_display" position="14,55" size="2020,80" font="Regular;44" backgroundColor="#33000000" foregroundColor="#00ffffff" valign="center" halign="left" cornerRadius="35" />
+    <widget name="output_area" position="14,150" size="2020,1000" font="Courier;30" />
+    <widget name="key_red" position="14,1173" size="191,68" backgroundColor="#9f1313" font="Regular;30" valign="center" halign="center" cornerRadius="35" />
+    <widget name="key_green" position="218,1173" size="191,68" backgroundColor="#005500" font="Regular;30" valign="center" halign="center" cornerRadius="35" />
+    <widget name="key_yellow" position="423,1173" size="191,68" backgroundColor="#a08000" font="Regular;30" valign="center" halign="center" cornerRadius="35" />
+    <widget name="key_blue" position="628,1173" size="191,68" backgroundColor="#18188b" font="Regular;30" valign="center" halign="center" cornerRadius="35" />
+    <eLabel position="8,1160" size="2028,1" backgroundColor="#555555" zPosition="1" />
+    <widget name="statusbar" position="14,1255" size="2020,41" font="Regular;30" backgroundColor="#33000000" />
+</screen>

@@ -1,4 +1,7 @@
 #!/bin/sh
+
+version='1.5'
+changelog='- Popup when a new version is available\n- Quick command screen: missing skin added'
 PLUGIN_NAME="CommandCenter"
 TARGET_DIR="/usr/lib/enigma2/python/Plugins/Extensions/$PLUGIN_NAME"
 TEMP_DIR="/tmp/$PLUGIN_NAME-install"
