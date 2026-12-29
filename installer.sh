@@ -1,7 +1,7 @@
 #!/bin/sh
 
-version='1.5'
-changelog='- Popup when a new version is available\n- Quick command screen: missing skin added'
+version='1.6'
+changelog='- Fixed crash on OpenPLi: yellow key, Manager and Debug screens\n- Main screen: missing colour buttons added'
 PLUGIN_NAME="CommandCenter"
 TARGET_DIR="/usr/lib/enigma2/python/Plugins/Extensions/$PLUGIN_NAME"
 TEMP_DIR="/tmp/$PLUGIN_NAME-install"

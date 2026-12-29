@@ -188,7 +188,8 @@ msgid "Toggle Disable"
 msgstr "Attiva/Disattiva"
 
 msgid "Total: %d commands (Predefined: %d, Custom: %d, Disabled: %d)"
-msgstr "Totale: %d comandi (Predefiniti: %d, Personalizzati: %d, Disabilitati: %d)"
+msgstr ""
+"Totale: %d comandi (Predefiniti: %d, Personalizzati: %d, Disabilitati: %d)"
 
 msgid "Write"
 msgstr "Scrivere"
@@ -196,3 +197,9 @@ msgstr "Scrivere"
 #, fuzzy
 msgid "Write a command first"
 msgstr "Modifica comando"
+
+msgid "Open"
+msgstr "Apri"
+
+msgid "Command"
+msgstr "Comando"

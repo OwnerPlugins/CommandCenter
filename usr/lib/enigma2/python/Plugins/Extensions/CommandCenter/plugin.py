@@ -218,6 +218,9 @@ class CategoryScreen(Screen):
         with codecs.open(skin, "r", encoding="utf-8") as f:
             self.skin = f.read()
         self["categories"] = MenuList([])
+        self["key_red"] = Label(_("Close"))
+        self["key_green"] = Label(_("Open"))
+        self["key_yellow"] = Label(_("Command"))
         self["key_blue"] = Label(_("Manager"))
         self["statusbar"] = Label(_("Press Manager to manage custom commands"))
         self["actions"] = ActionMap(
@@ -227,6 +230,7 @@ class CategoryScreen(Screen):
                 "ok": self.select_category,
                 "cancel": self.close,
                 "red": self.close,
+                "green": self.select_category,
                 "blue": self.open_manager,
                 "yellow": self.open_quick_command,
                 "up": self.categories_up,
@@ -284,6 +288,7 @@ class CommandScreen(Screen):
         self.category_name = category_name
         self.commands = get_commands()[category_name]
         self.container = None
+        self.onClose.append(self.stop_container)
         self.output_text = ""
         self.menu_items = [(desc, cmd) for (cmd, desc) in self.commands]
         self.setTitle(
@@ -340,12 +345,21 @@ class CommandScreen(Screen):
         self.output_text = ""
         self["output_area"].setText("Executing: %s\n\n" % cmd)
         self["statusbar"].setText("Executing...")
+        self.stop_container()
         self.container = eConsoleAppContainer()
         self.container.appClosed.append(self.cmd_finished)
         self.container.dataAvail.append(self.cmd_data_avail)
         if self.container.execute(cmd):
             self["output_area"].appendText(_("Failed to start command.\n"))
             self["statusbar"].setText(_("Execution error"))
+            self.container = None
+
+    def stop_container(self):
+        """The output of a command still running must not reach a closed screen."""
+        if self.container:
+            del self.container.dataAvail[:]
+            del self.container.appClosed[:]
+            self.container.kill()
             self.container = None
 
     def cmd_data_avail(self, data):
@@ -383,6 +397,7 @@ class CommandScreen(Screen):
         self.output_text = ""
         self["output_area"].setText("Executing: %s\n\n" % new_cmd)
         self["statusbar"].setText(_("Executing (edited)..."))
+        self.stop_container()
         self.container = eConsoleAppContainer()
         self.container.appClosed.append(self.cmd_finished)
         self.container.dataAvail.append(self.cmd_data_avail)
@@ -436,6 +451,7 @@ class QuickCommandScreen(Screen):
             self.skin = f.read()
 
         self.container = None
+        self.onClose.append(self.stop_container)
         self.output_text = ""
         self.current_cmd = ""
 
@@ -463,7 +479,8 @@ class QuickCommandScreen(Screen):
                 "right": self["output_area"].pageDown,
             }, -1)
 
-        self.onLayoutFinish.append(self.ask_command)
+        # a new window can be opened only when this screen is already running
+        self.onFirstExecBegin.append(self.ask_command)
 
     def ask_command(self):
         self.session.openWithCallback(
@@ -486,12 +503,21 @@ class QuickCommandScreen(Screen):
         self.output_text = ""
         self["output_area"].setText("Executing: %s\n\n" % self.current_cmd)
         self["statusbar"].setText(_("Executing..."))
+        self.stop_container()
         self.container = eConsoleAppContainer()
         self.container.appClosed.append(self.cmd_finished)
         self.container.dataAvail.append(self.cmd_data_avail)
         if self.container.execute(self.current_cmd):
             self["output_area"].appendText(_("Failed to start command.\n"))
             self["statusbar"].setText(_("Execution error"))
+            self.container = None
+
+    def stop_container(self):
+        """The output of a command still running must not reach a closed screen."""
+        if self.container:
+            del self.container.dataAvail[:]
+            del self.container.appClosed[:]
+            self.container.kill()
             self.container = None
 
     def cmd_data_avail(self, data):
@@ -625,7 +651,7 @@ class ManagerScreen(Screen):
             self.edit_item()
 
     def get_selection(self):
-        idx = self["command_list"].getCurrentIndex()
+        idx = self["command_list"].getSelectedIndex()
         if idx is not None and idx < len(self.full_list):
             return idx, self.item_types[idx], self.item_keys[idx]
         return -1, None, None
@@ -866,7 +892,7 @@ class DebugScreen(Screen):
         if self.logs_visible:
             print("run_debug_command: self.logs_visible")
             return
-        idx = self["debug_list"].getCurrentIndex()
+        idx = self["debug_list"].getSelectedIndex()
         if idx is None or idx >= len(self.debug_commands):
             return
         cmd, desc = self.debug_commands[idx]
@@ -880,7 +906,7 @@ class DebugScreen(Screen):
             (desc,
              cmd),
             MessageBox.TYPE_YESNO,
-            windowTitle=_("Confirm Debug Command"))
+            title=_("Confirm Debug Command"))
 
     def confirm_run(self, answer, cmd, desc):
         if not answer:
@@ -934,7 +960,7 @@ class DebugScreen(Screen):
         if not self.logs_visible:
             print("show_log_content: if not self.logs_visible")
             return
-        idx = self["log_list"].getCurrentIndex()
+        idx = self["log_list"].getSelectedIndex()
         if idx is not None and idx < len(self.current_logs):
             logfile = self.current_logs[idx]
             self.session.open(LogViewer, logfile)
@@ -943,7 +969,7 @@ class DebugScreen(Screen):
         if not self.logs_visible:
             print("delete_selected_log: if not self.logs_visible")
             return
-        idx = self["log_list"].getCurrentIndex()
+        idx = self["log_list"].getSelectedIndex()
         if idx is not None and idx < len(self.current_logs):
             logfile = self.current_logs[idx]
             self.session.openWithCallback(
