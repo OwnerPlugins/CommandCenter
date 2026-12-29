@@ -1,6 +1,6 @@
 <h1 align="center">⚙️ Command Center
 
-[![Version](https://img.shields.io/badge/Version-1.6-blue.svg)](https://github.com/OwnerPlugins/CommandCenter)
+[![Version](https://img.shields.io/badge/Version-1.7-blue.svg)](https://github.com/OwnerPlugins/CommandCenter)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 [![Python](https://img.shields.io/badge/Python3-only-orange.svg)](https://www.python.org/)
 [![Release](https://img.shields.io/github/v/release/OwnerPlugins/CommandCenter)](https://github.com/OwnerPlugins/CommandCenter/releases)

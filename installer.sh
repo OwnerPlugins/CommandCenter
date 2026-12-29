@@ -1,7 +1,7 @@
 #!/bin/sh
 
-version='1.6'
-changelog='- Fixed crash on OpenPLi: yellow key, Manager and Debug screens\n- Main screen: missing colour buttons added'
+version='1.7'
+changelog='- Translations repaired: no more crashes in some languages\n- Plugin much smaller: damaged language files removed'
 PLUGIN_NAME="CommandCenter"
 TARGET_DIR="/usr/lib/enigma2/python/Plugins/Extensions/$PLUGIN_NAME"
 TEMP_DIR="/tmp/$PLUGIN_NAME-install"
